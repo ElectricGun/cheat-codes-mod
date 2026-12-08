@@ -90,7 +90,25 @@ function newCheat(name, string, cooldown, func, alternateString) {
 }
 
 const cheatList = [
-    
+    // DEATH
+    newCheat("reigndestroyerofcores", "reigndestroyerofcores", 1, () => {
+        let playerUnit = Vars.player.unit()
+
+        let count = 1
+        for (let i = 0; i < count; i++) {
+            let position = new Vec2(playerUnit.x, playerUnit.y)
+            let positionOffset = new Vec2(Mathf.random(-50, 50), Mathf.random(-50, 50))
+            let reign = UnitTypes.reign.spawn(position.add(positionOffset), playerUnit.team)
+            let velocityVec = new Vec2(positionOffset.x, positionOffset.y).nor().scl(10)
+            reign.health = 1000000000
+            reign.apply(StatusEffects.overclock, 100000 * 60)
+            reign.apply(StatusEffects.overdrive, 100000 * 60)
+            reign.apply(StatusEffects.fast, 100000 * 60)
+            reign.vel.add(velocityVec)
+        }
+        
+        Vars.ui.showInfoPopup("Death has arrived.", 3, 1, 1, 1, 1, 1)
+    })
     //   Amongus
     newCheat("amongus", "amongus", 1, () => {
         sounds.amongus.play()
